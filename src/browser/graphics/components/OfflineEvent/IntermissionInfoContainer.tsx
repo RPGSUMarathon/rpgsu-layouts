@@ -1,14 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { CharityLogoContainer } from "./IntermissionInfo/CharityLogo";
-import { LocationContainer } from "./IntermissionInfo/Location";
 import { SocialMediaContainer } from "./IntermissionInfo/SocialMedia";
 
-const infoElements = [
-  <CharityLogoContainer key={0} />,
-  <SocialMediaContainer key={1} />,
-  <LocationContainer key={2} />,
-];
+const infoElements = [<SocialMediaContainer key={1} />];
 
 export const IntermissionInfoContainer = () => {
   const [currentComponentIndex, setCurrentComponentIndex] = useState(0);
@@ -32,7 +26,7 @@ export const IntermissionInfoContainer = () => {
 
   return (
     <div
-      className="ridge-inner w-full h-[290px] bg-(--color-offline-info) place-content-center p-5"
+      className="w-full h-[200px] bg-(--color-offline-info) place-content-center p-5"
       ref={infoContainerRef}
     >
       <AnimatePresence mode="wait">
