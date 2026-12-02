@@ -1,4 +1,4 @@
-import Logo from "../img/logo-text.png";
+import Logo from "../img/text-banner.png";
 
 export const NoCamera = () => {
   return (

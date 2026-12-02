@@ -42,19 +42,19 @@ const FunFactContainer = ({ text }: { text: string }) => {
   }, [facts, factsLength]);
 
   return (
-    <div className="mx-10 my-10 h-73 shadow-2xl inset-shadow-md inset-shadow-black border-7 border-[#375481] rounded-b-sm relative bg-[#141c2f]">
-      <span className="pl-5 pr-8 py-2 text-3xl bg-[#5775a4] absolute -top-6.25 -left-7.5 rounded-sm w-140 font-normal italic">
-        Did you know...
-      </span>
-      <div className="absolute text-center flex flex-col items-center justify-center place-content-center h-65 top-6">
-        <AutoTextSize
-          className="font-light px-1"
-          mode="box"
-          minFontSizePx={18}
-          maxFontSizePx={40}
-        >
-          {facts[currentIndex]}
-        </AutoTextSize>
+    <div className="h-[260px] theme-border-box bg-(--color-world-dark)">
+      <div className="h-[35px] text-5xl my-5">Did you know...</div>
+      <div className="w-full p-1">
+        <div className="flex h-full w-full items-center justify-center">
+          <AutoTextSize
+            className="text-center font-light"
+            mode="box"
+            minFontSizePx={22}
+            maxFontSizePx={50}
+          >
+            {facts[currentIndex]}
+          </AutoTextSize>
+        </div>
       </div>
     </div>
   );
@@ -80,20 +80,32 @@ const Intermission = () => {
       {/* Image Animation */}
       <div className="absolute top-[200px] left-0 w-330 h-[820px] theme-border-b theme-border-box " />
       <div className="absolute right-0 w-151.25 h-255 theme-border-l theme-border-box space-y-3">
-        {currentRun && <RunContainer index={0} runData={currentRun} />}
-        {upcomingRuns && upcomingRuns.length > 0 && (
-          <>
-            {upcomingRuns.map((run, index) => {
-              return (
-                <UpcomingRunContainer
-                  key={run.id}
-                  index={index}
-                  runData={run}
-                />
-              );
-            })}
-          </>
-        )}
+        <div className="text-center p-1">
+          <h2 className="text-5xl p-1 my-2 glow-blue italic text-shadow-md text-shadow-black">Setting up for </h2>
+          {currentRun && <RunContainer index={0} runData={currentRun} />}
+          {currentRun && (
+            <FunFactContainer
+              key={currentRun.id}
+              text={currentRun?.customData.fact ?? ""}
+            />
+          )}
+        </div>
+        <div className="ridge-inner text-center p-2 theme-border-box ">
+          <h2 className="text-5xl italic my-2">Coming Up</h2>
+          {upcomingRuns && upcomingRuns.length > 0 && (
+            <>
+              {upcomingRuns.map((run, index) => {
+                return (
+                  <UpcomingRunContainer
+                    key={run.id}
+                    index={index}
+                    runData={run}
+                  />
+                );
+              })}
+            </>
+          )}
+        </div>
       </div>
     </ThemeProvider>
   );
