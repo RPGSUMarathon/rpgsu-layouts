@@ -81,7 +81,9 @@ const Intermission = () => {
       <div className="absolute top-[200px] left-0 w-330 h-[820px] theme-border-b theme-border-box " />
       <div className="absolute right-0 w-151.25 h-255 theme-border-l theme-border-box space-y-3">
         <div className="text-center p-1">
-          <h2 className="text-5xl p-1 my-2 glow-blue italic text-shadow-md text-shadow-black">Setting up for </h2>
+          <h2 className="text-5xl p-1 my-2 glow-blue italic text-shadow-md text-shadow-black">
+            Setting up for{" "}
+          </h2>
           {currentRun && <RunContainer index={0} runData={currentRun} />}
           {currentRun && (
             <FunFactContainer

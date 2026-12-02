@@ -1,15 +1,12 @@
 import { type RunPropsContainer } from "@rpgsu-layouts/types/custom/intermission-elements";
 import { AutoTextSize } from "auto-text-size";
 import { Helpers } from "../../../helpers";
-import { timeToRun } from "../../../time-to-run";
 
-export const UpcomingRunContainer = ({ index, runData }: RunPropsContainer) => {
-  const time = timeToRun(runData);
+export const UpcomingRunContainer = ({ runData }: RunPropsContainer) => {
   const runners = Helpers.formatPlayers(runData);
 
   return (
     <div className="h-[125px] relative bg-(--color-world-dark) flex flex-row box2">
-
       <div className="text-center flex flex-col font-semibold h-full w-full">
         <div className="flex-1 auto-text-size-override ridge-inner text-center">
           <AutoTextSize
